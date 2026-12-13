@@ -1,13 +1,6 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
-import {
-  getDatabase
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-import {
-  getAuth,
-  signInAnonymously
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAjmzLZT-oIId5qI775HS10kKhokwzbfRQ",
@@ -16,14 +9,10 @@ const firebaseConfig = {
   projectId: "mathematics-mafia",
   storageBucket: "mathematics-mafia.firebasestorage.app",
   messagingSenderId: "1058357004379",
-  appId: "1:1058357004379:web:33ea067e72eb2e58dc577e"
+  appId: "1:1058357004379:web:33ea067e72eb2e58dc577e",
+  measurementId: "G-KD3BB2SCGL"
 };
 
 const app = initializeApp(firebaseConfig);
 
 export const database = getDatabase(app);
-export const auth = getAuth(app);
-
-export function loginAnonymously() {
-  return signInAnonymously(auth);
-}
