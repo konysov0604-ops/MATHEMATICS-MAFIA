@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
+import { getAuth, signInAnonymously } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAjmzLZT-oIId5qI775HS10kKhokwzbfRQ",
@@ -15,3 +16,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 export const database = getDatabase(app);
+export const auth = getAuth(app);
+
+export function loginAnonymously() {
+  return signInAnonymously(auth);
+}
