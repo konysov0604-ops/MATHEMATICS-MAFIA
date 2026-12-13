@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATHEMATICS MAFIA</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: #050505;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.game-screen {
+    position: relative;
+    width: 100%;
+    max-width: 1648px;
+    aspect-ratio: 1648 / 928;
+    margin: auto;
+}
+.game-screen img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+/* Батырмалардың басылатын аймақтары */
+.game-button {
+    position: absolute;
+    left: 32%;
+    width: 36%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 40px;
+}
+.game-button:active {
+    background: rgba(255, 190, 70, 0.18);
+}
+.start {
+    top: 64%;
+    height: 11%;
+}
+.rules {
+    top: 75.5%;
+    height: 8%;
+}
+.winners {
+    top: 84%;
+    height: 8%;
+}
+/* Телефонға бейімдеу */
+@media (max-width: 600px) {
+    .game-screen {
+        width: 100vw;
+    }
+}
+</style>
+</head>
+<body>
+<div class="game-screen">
+    <img src="mafia-cover.jpeg" alt="Mathematics Mafia">
+    <button class="game-button start"
+        onclick="startGame()"
+        aria-label="Ойынды бастау">
+    </button>
+    <button class="game-button rules"
+        onclick="showRules()"
+        aria-label="Ойын ережесі">
+    </button>
+    <button class="game-button winners"
+        onclick="showWinners()"
+        aria-label="Жеңімпаздар">
+    </button>
+</div>
+<script>
+function startGame() {
+    alert("MATHEMATICS MAFIA\n\nОйын бөлмесін ашу кезеңі!");
+}
+function showRules() {
+    alert(
+        "ОЙЫН ЕРЕЖЕСІ\n\n" +
+        "Ойыншылар саны: 10\n\n" +
+        "🔴 Мафия — 2\n" +
+        "🔎 Детектив — 1\n" +
+        "🩺 Дәрігер — 1\n" +
+        "👥 Бейбіт тұрғын — 6\n\n" +
+        "Түнде мафия әрекет етеді.\n" +
+        "Күндіз ойыншылар талқылайды.\n" +
+        "Дауыс беру арқылы мафия анықталады.\n" +
+        "Математикалық тапсырмалар орындалады."
+    );
+}
+function showWinners() {
+    alert("ЖЕҢІМПАЗДАР\n\nОйын нәтижелері бұл бөлімге кейін қосылады.");
+}
+</script>
+</body>
+</html>
