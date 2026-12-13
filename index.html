@@ -4,103 +4,596 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATHEMATICS MAFIA</title>
+
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
+
 body {
-    background: #050505;
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
+    padding: 20px;
 }
-.game-screen {
-    position: relative;
+
+.container {
     width: 100%;
-    max-width: 1648px;
-    aspect-ratio: 1648 / 928;
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    color: #f4bd53;
+    margin: 20px 0;
+    font-size: 35px;
+}
+
+h2 {
+    margin: 20px 0;
+}
+
+button {
+    background: linear-gradient(135deg, #f4bd53, #e58b28);
+    color: #101010;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+input {
+    padding: 15px;
+    width: 90%;
+    max-width: 350px;
+    border-radius: 10px;
+    border: 1px solid #555;
+    font-size: 17px;
+    margin: 12px;
+}
+
+.card {
+    background: #171d2c;
+    border: 1px solid #39445c;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 20px auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#qr img {
+    margin: 15px auto;
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.player {
+    background: #222c40;
+    padding: 13px;
+    border-radius: 10px;
+    margin: 8px;
+    text-align: left;
+}
+
+#playersList {
+    max-width: 500px;
     margin: auto;
 }
-.game-screen img {
+
+.role {
+    font-size: 30px;
+    color: #f4bd53;
+    padding: 30px 10px;
+    font-weight: bold;
+}
+
+.note {
+    color: #aeb9ce;
+    line-height: 1.6;
+}
+
+.status {
+    color: #62e6a4;
+    margin: 15px;
+}
+
+#cover {
     width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-}
-/* Батырмалардың басылатын аймақтары */
-.game-button {
-    position: absolute;
-    left: 32%;
-    width: 36%;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    border-radius: 40px;
-}
-.game-button:active {
-    background: rgba(255, 190, 70, 0.18);
-}
-.start {
-    top: 64%;
-    height: 11%;
-}
-.rules {
-    top: 75.5%;
-    height: 8%;
-}
-.winners {
-    top: 84%;
-    height: 8%;
-}
-/* Телефонға бейімдеу */
-@media (max-width: 600px) {
-    .game-screen {
-        width: 100vw;
-    }
+    max-width: 800px;
+    border-radius: 15px;
+    margin-top: 15px;
 }
 </style>
 </head>
+
 <body>
-<div class="game-screen">
-    <img src="mafia-cover.jpeg" alt="Mathematics Mafia">
-    <button class="game-button start"
-        onclick="startGame()"
-        aria-label="Ойынды бастау">
-    </button>
-    <button class="game-button rules"
-        onclick="showRules()"
-        aria-label="Ойын ережесі">
-    </button>
-    <button class="game-button winners"
-        onclick="showWinners()"
-        aria-label="Жеңімпаздар">
-    </button>
+
+<div class="container">
+
+<h1>♟ MATHEMATICS MAFIA</h1>
+
+<!-- БАСТЫ БЕТ -->
+<section id="home">
+
+<img id="cover" src="mafia-cover.jpeg"
+alt="Mathematics Mafia">
+
+<br>
+
+<button onclick="startGame()">
+ОЙЫНДЫ БАСТАУ
+</button>
+
+<button onclick="showRules()">
+ОЙЫН ЕРЕЖЕСІ
+</button>
+
+<div class="card hidden" id="rules">
+<h2>ОЙЫН ЕРЕЖЕСІ</h2>
+
+<p class="note">
+Ойыншылар саны — 10<br><br>
+🔴 Мафия — 2<br>
+🔎 Детектив — 1<br>
+🩺 Дәрігер — 1<br>
+👥 Бейбіт тұрғын — 6<br><br>
+Түнде мафия әрекет етеді.<br>
+Күндіз ойыншылар талқылайды.<br>
+Дауыс беру арқылы мафия анықталады.<br>
+Математикалық тапсырмалар орындалады.
+</p>
 </div>
-<script>
-function startGame() {
-    alert("MATHEMATICS MAFIA\n\nОйын бөлмесін ашу кезеңі!");
+
+</section>
+
+<!-- МҰҒАЛІМ БӨЛМЕСІ -->
+<section id="host" class="hidden">
+
+<div class="card">
+
+<h2>🎮 ОЙЫН БӨЛМЕСІ</h2>
+
+<p>Оқушылар төмендегі QR-кодты сканерлейді.</p>
+
+<h2 id="roomCode"></h2>
+
+<div id="qr"></div>
+
+<p class="note">Бөлме коды арқылы да қосылуға болады.</p>
+
+</div>
+
+<div class="card">
+
+<h2>👥 ОЙЫНШЫЛАР</h2>
+
+<h3 id="playerCount">0 / 10</h3>
+
+<div id="playersList"></div>
+
+<button id="distributeButton"
+onclick="distributeRoles()" disabled>
+РӨЛДЕРДІ ТАРАТУ
+</button>
+
+<p class="note" id="hostStatus">
+10 оқушының қосылуын күтіңіз.
+</p>
+
+</div>
+
+</section>
+
+<!-- ОҚУШЫ БӨЛМЕСІ -->
+<section id="join" class="hidden">
+
+<div class="card">
+
+<h2>ОЙЫНҒА ҚОСЫЛУ</h2>
+
+<p>Бөлме коды:</p>
+
+<h1 id="joinRoomCode"></h1>
+
+<input
+id="playerName"
+type="text"
+placeholder="Атыңызды енгізіңіз"
+maxlength="20"
+>
+
+<br>
+
+<button onclick="joinGame()">
+ОЙЫНҒА ҚОСЫЛУ
+</button>
+
+<p id="joinStatus" class="status"></p>
+
+</div>
+
+</section>
+
+<!-- ОҚУШЫ РӨЛІ -->
+<section id="myRole" class="hidden">
+
+<div class="card">
+
+<h2>🎭 СІЗДІҢ РӨЛІҢІЗ</h2>
+
+<div id="roleName" class="role">
+Күтіңіз...
+</div>
+
+<p class="note">
+Бұл рөл құпия сақталады.
+Басқа ойыншыларға көрсетпеңіз!
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<script type="module">
+
+import {
+    database,
+    auth,
+    loginAnonymously
+} from "./firebase.js";
+
+import {
+    ref,
+    set,
+    get,
+    onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+let currentRoom = "";
+let currentUser = null;
+let isHost = false;
+
+const $ = id => document.getElementById(id);
+
+function showSection(id) {
+    ["home", "host", "join", "myRole"].forEach(section => {
+        $(section).classList.add("hidden");
+    });
+
+    $(id).classList.remove("hidden");
 }
-function showRules() {
-    alert(
-        "ОЙЫН ЕРЕЖЕСІ\n\n" +
-        "Ойыншылар саны: 10\n\n" +
-        "🔴 Мафия — 2\n" +
-        "🔎 Детектив — 1\n" +
-        "🩺 Дәрігер — 1\n" +
-        "👥 Бейбіт тұрғын — 6\n\n" +
-        "Түнде мафия әрекет етеді.\n" +
-        "Күндіз ойыншылар талқылайды.\n" +
-        "Дауыс беру арқылы мафия анықталады.\n" +
-        "Математикалық тапсырмалар орындалады."
+
+// Firebase-ке кіру
+await loginAnonymously();
+currentUser = auth.currentUser;
+
+// QR арқылы келген оқушыны анықтау
+const params = new URLSearchParams(location.search);
+const roomFromQR = params.get("room");
+
+if (roomFromQR) {
+    currentRoom = roomFromQR;
+
+    showSection("join");
+    $("joinRoomCode").textContent = currentRoom;
+
+    checkRoom();
+}
+
+// Бөлме ашу
+window.startGame = async function() {
+
+    try {
+
+        showSection("host");
+
+        isHost = true;
+
+        const code = Math.random()
+            .toString(36)
+            .substring(2, 8)
+            .toUpperCase();
+
+        currentRoom = code;
+
+        await set(
+            ref(database, `rooms/${code}/meta`),
+            {
+                hostUid: currentUser.uid,
+                createdAt: Date.now(),
+                status: "waiting"
+            }
+        );
+
+        await set(
+            ref(database, `rooms/${code}/public`),
+            {
+                phase: "waiting",
+                playerLimit: 10
+            }
+        );
+
+        $("roomCode").textContent =
+            "ROOM: " + code;
+
+        const joinURL =
+            location.origin +
+            location.pathname +
+            "?room=" + code;
+
+        $("qr").innerHTML = `
+        <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(joinURL)}"
+        alt="QR код">
+        `;
+
+        listenPlayers();
+
+    } catch(error) {
+        alert("Қате: " + error.message);
+    }
+};
+
+// Бөлмеге кіру
+async function checkRoom() {
+
+    const roomRef = ref(
+        database,
+        `rooms/${currentRoom}/meta`
     );
+
+    const snapshot = await get(roomRef);
+
+    if (!snapshot.exists()) {
+        $("joinStatus").textContent =
+            "Мұндай бөлме табылмады.";
+    }
 }
-function showWinners() {
-    alert("ЖЕҢІМПАЗДАР\n\nОйын нәтижелері бұл бөлімге кейін қосылады.");
+
+// Оқушыны тіркеу
+window.joinGame = async function() {
+
+    const name = $("playerName").value.trim();
+
+    if (!name) {
+        alert("Атыңызды енгізіңіз!");
+        return;
+    }
+
+    try {
+
+        const roomRef = ref(
+            database,
+            `rooms/${currentRoom}/meta`
+        );
+
+        const roomSnapshot = await get(roomRef);
+
+        if (!roomSnapshot.exists()) {
+            alert("Бөлме табылмады!");
+            return;
+        }
+
+        const meta = roomSnapshot.val();
+
+        if (meta.status !== "waiting") {
+            alert("Бұл бөлмеде тіркелу аяқталған.");
+            return;
+        }
+
+        const playersRef = ref(
+            database,
+            `rooms/${currentRoom}/players`
+        );
+
+        const playersSnapshot = await get(playersRef);
+
+        const players = playersSnapshot.val() || {};
+
+        if (players[currentUser.uid]) {
+            alert("Сіз бұл бөлмеге тіркеліп қойғансыз!");
+            return;
+        }
+
+        if (Object.keys(players).length >= 10) {
+            alert("Ойыншылар саны толды!");
+            return;
+        }
+
+        const nameExists = Object.values(players)
+            .some(p => p.name.toLowerCase() === name.toLowerCase());
+
+        if (nameExists) {
+            alert("Бұл есім тіркелген. Басқа есім енгізіңіз.");
+            return;
+        }
+
+        await set(
+            ref(
+                database,
+                `rooms/${currentRoom}/players/${currentUser.uid}`
+            ),
+            {
+                name: name,
+                joinedAt: Date.now()
+            }
+        );
+
+        $("joinStatus").textContent =
+            "Сіз ойынға сәтті қосылдыңыз!";
+
+        listenMyRole();
+
+    } catch(error) {
+        alert("Қате: " + error.message);
+    }
+};
+
+// Мұғалім ойыншыларды көреді
+function listenPlayers() {
+
+    const playersRef = ref(
+        database,
+        `rooms/${currentRoom}/players`
+    );
+
+    onValue(playersRef, snapshot => {
+
+        const players = snapshot.val() || {};
+
+        const list = Object.values(players);
+
+        $("playerCount").textContent =
+            list.length + " / 10";
+
+        $("playersList").innerHTML = "";
+
+        list.forEach((player, index) => {
+
+            const div = document.createElement("div");
+
+            div.className = "player";
+
+            div.textContent =
+                (index + 1) + ". " + player.name;
+
+            $("playersList").appendChild(div);
+
+        });
+
+        $("distributeButton").disabled =
+            list.length !== 10;
+
+        $("hostStatus").textContent =
+            list.length === 10
+            ? "Барлық ойыншы дайын! Рөлдерді таратуға болады."
+            : "Оқушылардың қосылуын күтіңіз.";
+
+    });
 }
+
+// Рөлдерді тарату
+window.distributeRoles = async function() {
+
+    if (!isHost) return;
+
+    const playersSnapshot = await get(
+        ref(database, `rooms/${currentRoom}/players`)
+    );
+
+    const players = playersSnapshot.val() || {};
+
+    const ids = Object.keys(players);
+
+    if (ids.length !== 10) {
+        alert("Ойынға дәл 10 оқушы қосылуы керек!");
+        return;
+    }
+
+    const roles = [
+        "Мафия",
+        "Мафия",
+        "Детектив",
+        "Дәрігер",
+        "Бейбіт тұрғын",
+        "Бейбіт тұрғын",
+        "Бейбіт тұрғын",
+        "Бейбіт тұрғын",
+        "Бейбіт тұрғын",
+        "Бейбіт тұрғын"
+    ];
+
+    // Кездейсоқ араластыру
+    for (let i = roles.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [roles[i], roles[j]] =
+        [roles[j], roles[i]];
+
+    }
+
+    for (let i = 0; i < ids.length; i++) {
+
+        await set(
+            ref(
+                database,
+                `rooms/${currentRoom}/privateRoles/${ids[i]}`
+            ),
+            {
+                role: roles[i]
+            }
+        );
+
+    }
+
+    await set(
+        ref(database, `rooms/${currentRoom}/public/phase`),
+        "rolesDistributed"
+    );
+
+    await set(
+        ref(database, `rooms/${currentRoom}/meta/status`),
+        "started"
+    );
+
+    $("hostStatus").textContent =
+        "Рөлдер сәтті таратылды!";
+
+    alert("10 ойыншыға рөлдер таратылды!");
+};
+
+// Оқушы тек өзінің рөлін оқиды
+function listenMyRole() {
+
+    const roleRef = ref(
+        database,
+        `rooms/${currentRoom}/privateRoles/${currentUser.uid}`
+    );
+
+    onValue(roleRef, snapshot => {
+
+        if (snapshot.exists()) {
+
+            const data = snapshot.val();
+
+            showSection("myRole");
+
+            $("roleName").textContent =
+                data.role;
+
+        }
+
+    });
+
+}
+
+// Ереже
+window.showRules = function() {
+
+    $("rules").classList.toggle("hidden");
+
+};
+
 </script>
+
 </body>
 </html>
